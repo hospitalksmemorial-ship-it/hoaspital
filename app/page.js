@@ -5,18 +5,16 @@ import {
   ArrowUpRight,
   AudioLines,
   BedDouble,
-  CalendarCheck,
   Check,
   Clock3,
   Ear,
   HeartHandshake,
   Leaf,
-  MapPin,
-  PhoneCall,
   ShieldCheck,
   Stethoscope,
   Users,
 } from "lucide-react";
+import HeroSlider from "@/components/HeroSlider";
 import ServiceCard from "@/components/ServiceCard";
 import CTA from "@/components/CTA";
 
@@ -57,43 +55,7 @@ const hospitalHighlights = [
 export default function Home() {
   return (
     <>
-      <section className="home-hero">
-        <Image src="/images/hospital-hero-hd.jpg" alt="K.S. Memorial Hospital building" fill priority quality={95} sizes="100vw" />
-        <div className="hero-shade" />
-        <div className="container hero-content">
-          <div className="hero-copy">
-            <span className="hero-kicker"><Stethoscope size={15} /> K.S. Memorial Hospital · Raebareli</span>
-            <h1>Trusted hospital care for the <em>whole person.</em></h1>
-            <p>Comprehensive healthcare, AYUSH treatment, physiotherapy, speech and hearing rehabilitation under one caring roof.</p>
-            <div className="hero-actions">
-              <Link className="btn btn-primary" href="/contact#appointment"><CalendarCheck size={19} /> Book OPD Appointment</Link>
-              <a className="btn btn-glass" href="tel:+919971112055"><PhoneCall size={19} /> +91 99711 12055</a>
-            </div>
-            <div className="hero-trust">
-              <span><ShieldCheck /> Ethical clinical care</span>
-              <span><Clock3 /> Open 24 hours · 7 days</span>
-              <span><MapPin /> Pyarepur, Raebareli</span>
-            </div>
-          </div>
-          <aside className="hero-card glass-card">
-            <span className="live-dot"><i /> Hospital OPD &amp; Desk Open</span>
-            <h2>Need medical guidance?</h2>
-            <p>Call our hospital desk to confirm doctor availability, OPD timings and rehabilitation slots.</p>
-            <div className="mini-info"><PhoneCall /><span><small>24-hour hospital helpline</small><a href="tel:+919971112055">+91 99711 12055</a></span></div>
-            <div className="mini-info"><MapPin /><span><small>Hospital campus</small><b>Pyarepur, Harchandpur, Raebareli</b></span></div>
-            <Link href="/patients">Patient visit guide <ArrowUpRight size={17} /></Link>
-          </aside>
-        </div>
-        <div className="hero-bottom">
-          <div className="container quick-strip">
-            <span>Hospital Departments</span>
-            <b>AYUSH &amp; Ayurveda</b>
-            <b>Physiotherapy &amp; Rehab</b>
-            <b>Audiology &amp; Hearing</b>
-            <b>Speech &amp; Counselling</b>
-          </div>
-        </div>
-      </section>
+      <HeroSlider />
 
       <section className="trust-strip-section" aria-label="Hospital highlights">
         <div className="container trust-strip-grid">
