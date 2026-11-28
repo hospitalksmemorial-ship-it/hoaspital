@@ -2,39 +2,58 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarCheck, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck,
+  ChevronLeft,
+  ChevronRight,
+  Clock3,
+  MapPin,
+  PhoneCall,
+  ShieldCheck,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const slides = [
   {
     image: "/images/hospital-hero-hd.jpg",
     alt: "K.S. Memorial Hospital modern campus in Raebareli",
+    badge: "24×7 Hospital · AYUSH & Rehab · Raebareli",
     title: "K.S. Memorial Hospital",
-    subtitle: "24×7 Healthcare, AYUSH & Rehabilitation in Raebareli",
+    subtitle:
+      "Compassionate medical care, holistic AYUSH wellness and multidisciplinary rehabilitation under one roof.",
   },
   {
     image: "/images/doctor-consultation.jpg",
     alt: "Doctor consulting with patient in OPD",
+    badge: "OPD & Clinical Consultation",
     title: "Expert OPD Consultation",
-    subtitle: "Compassionate doctors & patient-first clinical guidance",
+    subtitle:
+      "Patient-first clinical guidance with qualified practitioners focused on safety, clarity and dignity.",
   },
   {
     image: "/images/ayush-clinic.jpg",
     alt: "AYUSH and Ayurveda wellness department",
+    badge: "AYUSH & Panchakarma Unit",
     title: "AYUSH & Ayurveda Care",
-    subtitle: "Traditional healing, Panchakarma & preventive wellness",
+    subtitle:
+      "Traditional healing, Panchakarma therapies, lifestyle guidance and preventive natural wellness.",
   },
   {
     image: "/images/physiotherapy.jpg",
     alt: "Physiotherapy and rehabilitation session",
+    badge: "Physiotherapy & Mobility",
     title: "Physiotherapy & Rehab",
-    subtitle: "Pain relief, mobility recovery & post-surgical support",
+    subtitle:
+      "Structured pain relief, strength training, neurological and post-surgical recovery support.",
   },
   {
     image: "/images/audiology.jpg",
     alt: "Audiology and hearing assessment clinic",
+    badge: "Speech & Hearing Care",
     title: "Speech & Hearing Care",
-    subtitle: "Audiology testing, hearing-aid support & speech therapy",
+    subtitle:
+      "Pure tone audiometry, hearing-aid support, tinnitus care and speech-language therapy.",
   },
 ];
 
@@ -67,7 +86,7 @@ export default function HeroSlider() {
         }
         return next;
       });
-    }, 4500);
+    }, 5200);
     return () => clearInterval(id);
   }, [paused]);
 
@@ -89,11 +108,7 @@ export default function HeroSlider() {
       onTouchStart={() => setPaused(true)}
       onTouchEnd={() => setPaused(false)}
     >
-      <div
-        className="hero-track"
-        ref={trackRef}
-        onScroll={handleScroll}
-      >
+      <div className="hero-track" ref={trackRef} onScroll={handleScroll}>
         {slides.map((slide, i) => (
           <div className="hero-slide" key={slide.image}>
             <Image
@@ -106,12 +121,57 @@ export default function HeroSlider() {
             />
             <div className="hero-clear-shade" />
             <div className="container hero-slide-inner">
-              <div className="hero-slide-copy">
-                <h1>{slide.title}</h1>
-                <p className="hero-slide-sub">{slide.subtitle}</p>
-                <Link className="btn btn-primary hero-book-btn" href="/contact#appointment">
-                  <CalendarCheck size={19} /> Book Appointment
-                </Link>
+              <div className="hero-slide-layout">
+                <div className="hero-slide-copy">
+                  <span className="hero-kicker">
+                    <ShieldCheck size={15} /> {slide.badge}
+                  </span>
+                  <h1>{slide.title}</h1>
+                  <p className="hero-slide-sub">{slide.subtitle}</p>
+                  <div className="hero-slide-actions">
+                    <Link
+                      className="btn btn-primary hero-book-btn"
+                      href="/contact#appointment"
+                    >
+                      <CalendarCheck size={19} /> Book Appointment
+                    </Link>
+                    <a
+                      className="btn btn-glass"
+                      href="tel:+919971112055"
+                    >
+                      <PhoneCall size={18} /> +91 99711 12055
+                    </a>
+                  </div>
+                </div>
+
+                <aside className="hero-info-card" aria-label="Quick hospital information">
+                  <div className="live-dot">
+                    <i /> <span>Hospital Desk Active 24×7</span>
+                  </div>
+                  <h3>Plan Your Visit</h3>
+                  <p>
+                    Call ahead to confirm OPD timings, AYUSH practitioners, or rehabilitation slots.
+                  </p>
+                  <div className="hero-info-list">
+                    <div>
+                      <Clock3 size={17} />
+                      <span>
+                        <small>Hours</small>
+                        <b>Open 24 Hours · 7 Days</b>
+                      </span>
+                    </div>
+                    <div>
+                      <MapPin size={17} />
+                      <span>
+                        <small>Location</small>
+                        <b>Pyarepur, Harchandpur, Raebareli</b>
+                      </span>
+                    </div>
+                  </div>
+                  <Link href="/services" className="hero-info-link">
+                    Explore all departments <ArrowRight size={16} />
+                  </Link>
+                </aside>
               </div>
             </div>
           </div>
