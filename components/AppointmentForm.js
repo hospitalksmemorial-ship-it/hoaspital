@@ -6,7 +6,7 @@ import { useState } from "react";
 const WHATSAPP_NUMBER = "919971112055";
 
 export default function AppointmentForm() {
-  const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [submitted, setSubmitted] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -27,25 +27,54 @@ export default function AppointmentForm() {
       `*Message:* ${message}`,
     ].join("\n");
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-    setWhatsappUrl(url);
-    window.open(url, "_blank", "noopener,noreferrer");
+    const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(text)}`;
+    setSubmitted({ url, name, phone, service, date, message });
+    window.location.assign(url);
   };
 
-  if (whatsappUrl) {
+  if (submitted) {
     return (
       <div className="form-success">
-        <CheckCircle2 />
-        <h3>Opening WhatsApp…</h3>
+        <CheckCircle2 style={{ color: "#128C7E" }} />
+        <h3>Redirecting to WhatsApp…</h3>
         <p>
-          Your appointment details are ready to send to{" "}
-          <strong>K.S. Memorial Hospital (+91 99711 12055)</strong> on WhatsApp.
+          If WhatsApp did not open automatically, tap the green button below to send your appointment details to{" "}
+          <strong>+91 99711 12055</strong>.
         </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "center", marginTop: "14px" }}>
-          <a className="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-            <MessageCircle size={18} /> Send on WhatsApp
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "420px",
+            textAlign: "left",
+            background: "#f2fbf7",
+            border: "1px solid #ccebd9",
+            borderRadius: "14px",
+            padding: "14px 16px",
+            margin: "12px 0 18px",
+            fontSize: "0.86rem",
+            color: "#1b3a32",
+            lineHeight: 1.55,
+          }}
+        >
+          <div><strong>Patient:</strong> {submitted.name}</div>
+          <div><strong>Phone:</strong> {submitted.phone}</div>
+          <div><strong>Service:</strong> {submitted.service}</div>
+          <div><strong>Date:</strong> {submitted.date}</div>
+          <div><strong>Message:</strong> {submitted.message}</div>
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "center" }}>
+          <a
+            className="btn"
+            href={submitted.url}
+            style={{
+              background: "linear-gradient(135deg, #25D366, #128C7E)",
+              color: "#fff",
+              boxShadow: "0 12px 26px rgba(18, 140, 126, 0.28)",
+            }}
+          >
+            <MessageCircle size={19} /> Open WhatsApp &amp; Send
           </a>
-          <button type="button" className="btn btn-outline" onClick={() => setWhatsappUrl("")}>
+          <button type="button" className="btn btn-outline" onClick={() => setSubmitted(null)}>
             Edit details
           </button>
         </div>
@@ -87,10 +116,18 @@ export default function AppointmentForm() {
         Message
         <textarea name="message" rows="4" placeholder="Symptoms, preferred timing, or how we can help" />
       </label>
-      <button className="btn btn-primary" type="submit">
-        <MessageCircle size={18} /> Book Appointment on WhatsApp
+      <button
+        className="btn"
+        type="submit"
+        style={{
+          background: "linear-gradient(135deg, #25D366, #128C7E)",
+          color: "#fff",
+          boxShadow: "0 12px 26px rgba(18, 140, 126, 0.28)",
+        }}
+      >
+        <MessageCircle size={19} /> Send Appointment on WhatsApp
       </button>
-      <small>Submitting opens WhatsApp directly with your details to +91 99711 12055.</small>
+      <small>Tap above to send your details directly to K.S. Memorial Hospital on WhatsApp (+91 99711 12055).</small>
     </form>
   );
 }
