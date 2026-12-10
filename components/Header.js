@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, Clock3, Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { CalendarCheck, Clock3, Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 
@@ -28,22 +28,19 @@ export default function Header() {
     <>
       <div className="top-utility-bar">
         <div className="container top-utility-inner">
-          <div className="utility-left">
-            <span className="utility-address">
-              <MapPin size={13} /> Gram Pyarepur, Harchandpur, Raebareli (U.P.)
-            </span>
-            <span className="utility-hours-mobile">
-              <Clock3 size={13} /> Open 24×7
-            </span>
+          <div className="top-action-buttons">
+            <Link href="/contact#appointment" className="top-btn-opd">
+              <CalendarCheck size={14} />
+              <span>Book OPD</span>
+            </Link>
+            <a href="tel:+919971112055" className="top-btn-phone nowrap-num">
+              <Phone size={14} />
+              <span>24×7: +91 99711 12055</span>
+            </a>
           </div>
-          <div className="utility-right">
-            <a href="mailto:ksmemorialhospitaltrust@gmail.com" className="utility-email">
-              <Mail size={13} /> ksmemorialhospitaltrust@gmail.com
-            </a>
-            <span className="utility-sep">|</span>
-            <a href="tel:+919971112055" className="utility-phone-link">
-              <Phone size={13} /> Helpline: <span className="nowrap-num">+91 99711 12055</span>
-            </a>
+          <div className="utility-right-info">
+            <Clock3 size={13} />
+            <span>Open 24 Hours · All 7 Days</span>
           </div>
         </div>
       </div>
