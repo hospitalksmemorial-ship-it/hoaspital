@@ -174,7 +174,7 @@ export default function HeroSlider() {
               <PhoneCall size={17} />
               <div>
                 <small>24×7 Helpline &amp; Enquiry</small>
-                <a href="tel:+919971112055">
+                <a href="tel:+919971112055" className="nowrap-num">
                   <strong>+91 99711 12055</strong>
                 </a>
               </div>

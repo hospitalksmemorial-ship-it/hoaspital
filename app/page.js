@@ -7,7 +7,6 @@ import {
   AudioLines,
   CalendarCheck,
   Check,
-  Clock3,
   Ear,
   HeartHandshake,
   Leaf,
@@ -67,9 +66,48 @@ const quickLinks = [
   {
     icon: PhoneCall,
     title: "24×7 Helpline Desk",
-    subtitle: "Call +91 99711 12055",
+    subtitle: "+91 99711 12055",
     href: "tel:+919971112055",
     external: true,
+  },
+];
+
+const opdDirectory = [
+  {
+    dept: "General & OPD Consultation",
+    focus: "Primary medical check-up, follow-up & referral guidance",
+    availability: "24×7 Desk Support",
+    href: "/contact#appointment",
+  },
+  {
+    dept: "AYUSH & Ayurveda Wing",
+    focus: "Ayurvedic consultation, Panchakarma, Abhyanga & Shirodhara",
+    availability: "By OPD Schedule",
+    href: "/ayush",
+  },
+  {
+    dept: "Physiotherapy & Rehabilitation",
+    focus: "Joint & back pain, stroke/neuro rehab & post-surgery mobility",
+    availability: "OPD Hours",
+    href: "/services",
+  },
+  {
+    dept: "Audiology & Hearing Care",
+    focus: "Pure tone audiometry, hearing-aid evaluation & tinnitus care",
+    availability: "OPD Hours",
+    href: "/services",
+  },
+  {
+    dept: "Speech & Language Therapy",
+    focus: "Child & adult speech, fluency and communication development",
+    availability: "OPD Hours",
+    href: "/services",
+  },
+  {
+    dept: "Counselling & Wellness",
+    focus: "Individual & family mental wellness and lifestyle guidance",
+    availability: "By Appointment",
+    href: "/services",
   },
 ];
 
@@ -88,7 +126,7 @@ export default function Home() {
                 </span>
                 <div>
                   <strong>{title}</strong>
-                  <small>{subtitle}</small>
+                  <small className="nowrap-num">{subtitle}</small>
                 </div>
                 <ArrowRight size={16} className="portal-quick-arrow" />
               </a>
@@ -152,6 +190,51 @@ export default function Home() {
             <Link className="text-link" href="/about">
               Read more about our hospital <ArrowUpRight size={17} />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section opd-directory-section" aria-label="OPD Department Directory">
+        <div className="container">
+          <div className="section-heading split-heading">
+            <div>
+              <span className="section-tag">Hospital OPD Directory</span>
+              <h2>Departments &amp; Available Services</h2>
+            </div>
+            <p>
+              Call our 24×7 desk at <a href="tel:+919971112055" className="inline-phone nowrap-num">+91 99711 12055</a> before visiting to confirm specialist OPD timing.
+            </p>
+          </div>
+
+          <div className="opd-table-wrap">
+            <table className="opd-table">
+              <thead>
+                <tr>
+                  <th>Department</th>
+                  <th>Key Services &amp; Care</th>
+                  <th>Availability</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {opdDirectory.map((row) => (
+                  <tr key={row.dept}>
+                    <td data-label="Department">
+                      <strong>{row.dept}</strong>
+                    </td>
+                    <td data-label="Key Services">{row.focus}</td>
+                    <td data-label="Availability">
+                      <span className="opd-status-pill">{row.availability}</span>
+                    </td>
+                    <td data-label="Action">
+                      <Link href={row.href} className="table-action-link">
+                        View / Book <ArrowRight size={14} />
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -282,7 +365,7 @@ export default function Home() {
               <span className="step-badge">Step 01</span>
               <h3>Confirm OPD Availability</h3>
               <p>
-                Call our 24-hour desk (+91 99711 12055) before your visit to confirm doctor
+                Call our 24-hour desk (<span className="nowrap-num">+91 99711 12055</span>) before your visit to confirm doctor
                 and department hours.
               </p>
             </article>

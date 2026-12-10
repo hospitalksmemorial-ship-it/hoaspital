@@ -29,18 +29,21 @@ export default function Header() {
       <div className="top-utility-bar">
         <div className="container top-utility-inner">
           <div className="utility-left">
-            <span>
-              <MapPin size={13} /> Gram Pyarepur, Post Harchandpur, Tehsil Sadar, Raebareli (U.P.) - 229303
+            <span className="utility-address">
+              <MapPin size={13} /> Gram Pyarepur, Harchandpur, Raebareli (U.P.)
+            </span>
+            <span className="utility-hours-mobile">
+              <Clock3 size={13} /> Open 24×7
             </span>
           </div>
           <div className="utility-right">
-            <a href="mailto:ksmemorialhospitaltrust@gmail.com">
+            <a href="mailto:ksmemorialhospitaltrust@gmail.com" className="utility-email">
               <Mail size={13} /> ksmemorialhospitaltrust@gmail.com
             </a>
             <span className="utility-sep">|</span>
-            <span>
-              <Clock3 size={13} /> Open 24×7 (All 7 Days)
-            </span>
+            <a href="tel:+919971112055" className="utility-phone-link">
+              <Phone size={13} /> Helpline: <span className="nowrap-num">+91 99711 12055</span>
+            </a>
           </div>
         </div>
       </div>
@@ -51,7 +54,7 @@ export default function Header() {
           <div className="masthead-right">
             <a href="tel:+919971112055" className="helpline-box">
               <span className="helpline-badge">24×7 HELPLINE</span>
-              <span className="helpline-number">
+              <span className="helpline-number nowrap-num">
                 <Phone size={15} /> +91 99711 12055
               </span>
             </a>
@@ -98,10 +101,10 @@ export default function Header() {
           <div className="container ticker-inner">
             <span className="ticker-label">NOTICES</span>
             <div className="ticker-track">
-              <p>
-                24×7 Hospital &amp; Helpline Support (+91 99711 12055) · AYUSH &amp; Ayurveda OPD,
-                Panchakarma, Physiotherapy &amp; Rehabilitation, Audiology &amp; Speech Therapy
-                available — Please call before visiting to confirm specialist OPD timing.
+              <p className="ticker-marquee">
+                OPD &amp; 24×7 Helpline Active (+91 99711 12055) · AYUSH &amp; Ayurveda,
+                Panchakarma, Physiotherapy, Audiology &amp; Speech Therapy Services Available ·
+                Please call before visiting to confirm specialist OPD timing.
               </p>
             </div>
           </div>

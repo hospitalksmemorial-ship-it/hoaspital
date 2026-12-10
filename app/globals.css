@@ -215,6 +215,24 @@ textarea:focus-visible,
   white-space: nowrap;
 }
 
+.utility-hours-mobile {
+  display: none;
+}
+
+.utility-phone-link {
+  font-weight: 700;
+  color: #ffd166;
+}
+
+.nowrap-num {
+  white-space: nowrap;
+}
+
+.inline-phone {
+  color: var(--hospital-blue);
+  font-weight: 700;
+}
+
 .utility-sep {
   opacity: 0.4;
 }
@@ -435,6 +453,7 @@ textarea:focus-visible,
 .ticker-track {
   overflow: hidden;
   min-width: 0;
+  flex: 1;
 }
 
 .ticker-track p {
@@ -443,8 +462,22 @@ textarea:focus-visible,
   font-weight: 600;
   color: #1f3b57;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: inline-block;
+  padding-left: 100%;
+  animation: hospitalTicker 26s linear infinite;
+}
+
+.ticker-track:hover p {
+  animation-play-state: paused;
+}
+
+@keyframes hospitalTicker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 /* Portal Hero (Banner + OPD Sidebar) */
@@ -839,6 +872,81 @@ textarea:focus-visible,
 }
 
 .text-link:hover {
+  text-decoration: underline;
+}
+
+/* OPD Directory Table */
+.opd-directory-section {
+  background: #fff;
+  padding-top: 12px;
+}
+
+.opd-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: #fff;
+}
+
+.opd-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.opd-table thead {
+  background: var(--hospital-blue);
+  color: #fff;
+}
+
+.opd-table th {
+  padding: 13px 16px;
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.opd-table td {
+  padding: 14px 16px;
+  border-top: 1px solid #e4ecf4;
+  font-size: 0.9rem;
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+.opd-table td strong {
+  color: var(--navy);
+}
+
+.opd-table tbody tr:nth-child(even) {
+  background: #f8fafd;
+}
+
+.opd-status-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #e6f4ec;
+  color: #165e39;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--hospital-blue);
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.table-action-link:hover {
   text-decoration: underline;
 }
 
@@ -1899,8 +2007,22 @@ textarea:focus-visible,
 
 /* Tablet / Small Laptop */
 @media (max-width: 980px) {
-  .top-utility-bar {
+  .utility-address,
+  .utility-email,
+  .utility-sep {
     display: none;
+  }
+
+  .utility-hours-mobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  .top-utility-inner {
+    min-height: 36px;
+    font-size: 0.78rem;
   }
 
   .helpline-box,
@@ -2004,7 +2126,79 @@ textarea:focus-visible,
   }
 
   .hero-slide-caption {
-    padding: 16px 16px 26px;
+    padding: 16px 16px 38px;
+  }
+
+  .slider-dots {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 12px;
+  }
+
+  .slider-arrow {
+    display: none;
+  }
+
+  .hospital-photo-frame .image-main,
+  .image-main,
+  .about-photo,
+  .image-main.tall,
+  .treatment-visual {
+    height: 250px;
+  }
+
+  .ayush-image {
+    min-height: 220px;
+  }
+
+  .ayush-copy {
+    padding: 24px 18px;
+  }
+
+  .purpose-grid article,
+  .promise-panel,
+  .appointment-form {
+    padding: 22px 18px;
+  }
+
+  .opd-table thead {
+    display: none;
+  }
+
+  .opd-table,
+  .opd-table tbody,
+  .opd-table tr,
+  .opd-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .opd-table tr {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .opd-table tr:first-child {
+    border-top: 0;
+  }
+
+  .opd-table td {
+    border: 0;
+    padding: 4px 0;
+  }
+
+  .opd-table td::before {
+    content: attr(data-label) ": ";
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .opd-table td:first-child::before {
+    display: none;
   }
 
   .portal-quick-grid,
@@ -2087,5 +2281,11 @@ textarea:focus-visible,
   * {
     scroll-behavior: auto !important;
     transition: none !important;
+    animation: none !important;
+  }
+
+  .ticker-track p {
+    padding-left: 0;
+    white-space: normal;
   }
 }
