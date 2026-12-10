@@ -5,14 +5,14 @@ import {
   ArrowRight,
   ArrowUpRight,
   AudioLines,
-  BedDouble,
+  CalendarCheck,
   Check,
   Clock3,
   Ear,
   HeartHandshake,
   Leaf,
+  PhoneCall,
   Stethoscope,
-  Users,
 } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
 import ServiceCard from "@/components/ServiceCard";
@@ -45,11 +45,32 @@ const services = [
   },
 ];
 
-const hospitalHighlights = [
-  { icon: Clock3, label: "24×7 Hospital Support", value: "Open all 7 days" },
-  { icon: Stethoscope, label: "OPD & Consultation", value: "Multidisciplinary care" },
-  { icon: BedDouble, label: "Rehab & AYUSH", value: "Integrated wellness" },
-  { icon: Users, label: "Patient-First Care", value: "All age groups" },
+const quickLinks = [
+  {
+    icon: CalendarCheck,
+    title: "OPD Appointment",
+    subtitle: "Request consultation via WhatsApp",
+    href: "/contact#appointment",
+  },
+  {
+    icon: Leaf,
+    title: "AYUSH & Ayurveda",
+    subtitle: "Panchakarma & natural wellness",
+    href: "/ayush",
+  },
+  {
+    icon: Activity,
+    title: "Physiotherapy & Rehab",
+    subtitle: "Mobility, pain & recovery care",
+    href: "/services",
+  },
+  {
+    icon: PhoneCall,
+    title: "24×7 Helpline Desk",
+    subtitle: "Call +91 99711 12055",
+    href: "tel:+919971112055",
+    external: true,
+  },
 ];
 
 export default function Home() {
@@ -57,25 +78,39 @@ export default function Home() {
     <>
       <HeroSlider />
 
-      <section className="trust-strip-section" aria-label="Hospital highlights">
-        <div className="container trust-strip-grid">
-          {hospitalHighlights.map(({ icon: Icon, label, value }) => (
-            <div className="trust-stat" key={label}>
-              <span className="trust-stat-icon">
-                <Icon size={20} />
-              </span>
-              <div>
-                <strong>{label}</strong>
-                <small>{value}</small>
-              </div>
-            </div>
-          ))}
+      <section className="portal-quick-section" aria-label="Quick hospital services">
+        <div className="container portal-quick-grid">
+          {quickLinks.map(({ icon: Icon, title, subtitle, href, external }) =>
+            external ? (
+              <a className="portal-quick-card" key={title} href={href}>
+                <span className="portal-quick-icon">
+                  <Icon size={21} />
+                </span>
+                <div>
+                  <strong>{title}</strong>
+                  <small>{subtitle}</small>
+                </div>
+                <ArrowRight size={16} className="portal-quick-arrow" />
+              </a>
+            ) : (
+              <Link className="portal-quick-card" key={title} href={href}>
+                <span className="portal-quick-icon">
+                  <Icon size={21} />
+                </span>
+                <div>
+                  <strong>{title}</strong>
+                  <small>{subtitle}</small>
+                </div>
+                <ArrowRight size={16} className="portal-quick-arrow" />
+              </Link>
+            )
+          )}
         </div>
       </section>
 
       <section className="section intro-section">
         <div className="container intro-grid">
-          <div className="image-stack">
+          <div className="hospital-photo-frame">
             <div className="image-main">
               <Image
                 src="/images/doctor-consultation.jpg"
@@ -84,39 +119,38 @@ export default function Home() {
                 sizes="(max-width: 800px) 100vw, 45vw"
               />
             </div>
-            <div className="experience-chip">
-              <HeartHandshake size={24} />
-              <span>
-                <strong>Compassion &amp; Clinical Care</strong>
-                in every consultation
-              </span>
+            <div className="photo-caption-bar">
+              <HeartHandshake size={18} />
+              <span>Patient-Centered OPD Consultation · K.S. Memorial Hospital, Raebareli</span>
             </div>
           </div>
+
           <div className="section-copy">
-            <span className="eyebrow">Welcome to K.S. Memorial Hospital</span>
-            <h2>Modern hospital care, grounded in human connection.</h2>
+            <span className="section-tag">About K.S. Memorial Hospital</span>
+            <h2>Comprehensive Healthcare, AYUSH &amp; Rehabilitation in Raebareli.</h2>
             <p className="lead">
-              We bring medical care, holistic AYUSH wellness and rehabilitation services
-              together so patients and families receive coordinated support in one place.
+              K.S. Memorial Hospital for Health and Rehab Science (AYUSH) brings medical
+              consultation, traditional AYUSH care and rehabilitation services together for
+              patients and families.
             </p>
             <p>
-              Our multidisciplinary hospital team supports health promotion, functional
-              recovery, communication development, hearing health and preventive care across
-              all age groups.
+              Located in Gram Pyarepur, Post Harchandpur, Raebareli, our hospital supports
+              health promotion, functional recovery, speech and hearing care, and preventive
+              wellness across all age groups.
             </p>
             <ul className="check-list">
               <li>
-                <Check size={18} /> Qualified practitioners &amp; ethical healthcare
+                <Check size={17} /> Qualified practitioners &amp; ethical clinical care
               </li>
               <li>
-                <Check size={18} /> Dedicated OPD, rehabilitation &amp; AYUSH units
+                <Check size={17} /> Dedicated OPD, physiotherapy, audiology &amp; AYUSH units
               </li>
               <li>
-                <Check size={18} /> Respect for patient privacy, safety and dignity
+                <Check size={17} /> Clean, accessible care with respect for patient dignity
               </li>
             </ul>
             <Link className="text-link" href="/about">
-              Get to know our hospital <ArrowUpRight size={18} />
+              Read more about our hospital <ArrowUpRight size={17} />
             </Link>
           </div>
         </div>
@@ -126,12 +160,12 @@ export default function Home() {
         <div className="container">
           <div className="section-heading split-heading">
             <div>
-              <span className="eyebrow">Clinical departments</span>
-              <h2>Specialised departments. One caring hospital team.</h2>
+              <span className="section-tag">Hospital Departments</span>
+              <h2>Clinical &amp; Rehabilitation Departments</h2>
             </div>
             <p>
-              From AYUSH treatment to physiotherapy, speech therapy and hearing care,
-              explore departments designed around patient recovery.
+              Explore specialised hospital departments supporting medical consultation,
+              AYUSH treatment, physiotherapy, speech therapy and hearing care.
             </p>
           </div>
           <div className="service-grid">
@@ -140,8 +174,8 @@ export default function Home() {
             ))}
           </div>
           <div className="center-action">
-            <Link className="btn btn-outline" href="/services">
-              View all departments <ArrowRight size={17} />
+            <Link className="btn btn-primary" href="/services">
+              View All Hospital Departments <ArrowRight size={17} />
             </Link>
           </div>
         </div>
@@ -158,8 +192,8 @@ export default function Home() {
             />
           </div>
           <div className="ayush-copy">
-            <span className="eyebrow eyebrow-gold">AYUSH &amp; natural wellness</span>
-            <h2>Traditional wisdom, thoughtfully delivered.</h2>
+            <span className="section-tag ayush-tag">AYUSH &amp; Natural Wellness Wing</span>
+            <h2>Traditional AYUSH Healthcare &amp; Panchakarma</h2>
             <p>
               Our AYUSH department supports preventive care, chronic wellness management and
               balanced living, guided by practitioner availability and clinical standards.
@@ -168,10 +202,10 @@ export default function Home() {
               <span>Ayurveda</span>
               <span>Yoga &amp; Naturopathy</span>
               <span>Panchakarma</span>
-              <span>Lifestyle guidance</span>
+              <span>Lifestyle Guidance</span>
             </div>
-            <Link className="btn btn-white" href="/ayush">
-              Explore AYUSH care <ArrowRight size={17} />
+            <Link className="btn btn-primary" href="/ayush">
+              Explore AYUSH Department <ArrowRight size={17} />
             </Link>
           </div>
         </div>
@@ -180,22 +214,22 @@ export default function Home() {
       <section className="section why-section">
         <div className="container why-grid">
           <div className="section-copy">
-            <span className="eyebrow">Why families trust us</span>
-            <h2>Confidence, comfort and continuity of care.</h2>
+            <span className="section-tag">Patient Care Standards</span>
+            <h2>Reliable Hospital Care for Every Family</h2>
             <p className="lead">
               A clean, patient-friendly hospital environment in Raebareli designed to make
-              every visitor feel heard, respected and supported.
+              every visitor feel heard, respected and properly guided.
             </p>
-            <Link className="btn btn-primary" href="/contact">
-              Contact hospital desk <ArrowRight size={17} />
+            <Link className="btn btn-outline" href="/contact">
+              Contact Hospital Desk <ArrowRight size={17} />
             </Link>
           </div>
           <div className="feature-grid">
             <article>
               <span>
-                <Stethoscope size={21} />
+                <Stethoscope size={20} />
               </span>
-              <h3>Comprehensive care</h3>
+              <h3>Comprehensive Care</h3>
               <p>
                 Medical consultation, AYUSH and rehabilitation under one coordinated
                 hospital team.
@@ -203,9 +237,9 @@ export default function Home() {
             </article>
             <article>
               <span>
-                <HeartHandshake size={21} />
+                <HeartHandshake size={20} />
               </span>
-              <h3>Compassion first</h3>
+              <h3>Compassion First</h3>
               <p>
                 Respectful attention focused on patient safety, dignity and individual
                 recovery.
@@ -213,18 +247,18 @@ export default function Home() {
             </article>
             <article>
               <span>
-                <Leaf size={21} />
+                <Leaf size={20} />
               </span>
-              <h3>Holistic wellness</h3>
+              <h3>Holistic Wellness</h3>
               <p>
                 Traditional AYUSH systems complement prevention and healthier daily living.
               </p>
             </article>
             <article>
               <span>
-                <AudioLines size={21} />
+                <AudioLines size={20} />
               </span>
-              <h3>Communication care</h3>
+              <h3>Communication Care</h3>
               <p>
                 Dedicated support for speech, language, audiology and hearing health needs.
               </p>
@@ -236,30 +270,30 @@ export default function Home() {
       <section className="section visit-section">
         <div className="container">
           <div className="section-heading centered">
-            <span className="eyebrow">A smoother hospital visit</span>
-            <h2>Know what to bring before you arrive.</h2>
+            <span className="section-tag">Patient Visit Guidelines</span>
+            <h2>Before Visiting the Hospital</h2>
             <p>
-              Simple preparation helps our hospital team understand your health history and
-              guide you faster.
+              Simple preparation helps our hospital desk register your visit and guide you
+              to the right department quickly.
             </p>
           </div>
           <div className="steps">
             <article>
-              <span className="step-badge">01</span>
-              <h3>Confirm OPD availability</h3>
+              <span className="step-badge">Step 01</span>
+              <h3>Confirm OPD Availability</h3>
               <p>
-                Call our 24-hour desk before your visit to confirm doctor and department
-                hours.
+                Call our 24-hour desk (+91 99711 12055) before your visit to confirm doctor
+                and department hours.
               </p>
             </article>
             <article>
-              <span className="step-badge">02</span>
-              <h3>Bring medical records</h3>
+              <span className="step-badge">Step 02</span>
+              <h3>Bring Medical Records</h3>
               <p>Carry previous reports, prescriptions and identification if required.</p>
             </article>
             <article>
-              <span className="step-badge">03</span>
-              <h3>Meet your care team</h3>
+              <span className="step-badge">Step 03</span>
+              <h3>Consult Your Care Team</h3>
               <p>
                 Discuss your concerns clearly and follow the clinician’s treatment plan.
               </p>

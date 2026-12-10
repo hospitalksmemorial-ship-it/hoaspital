@@ -17,13 +17,15 @@ export default function ServiceCard({
         <span className="service-tag">{tag}</span>
       </div>
       <div className="service-card-body">
-        <span className="icon-tile">
-          <Icon size={22} />
-        </span>
-        <h3>{title}</h3>
+        <div className="service-card-head">
+          <span className="icon-tile">
+            <Icon size={20} />
+          </span>
+          <h3>{title}</h3>
+        </div>
         <p>{text}</p>
         <Link href={href} className="service-link">
-          Explore department <ArrowUpRight size={17} />
+          View Department <ArrowUpRight size={16} />
         </Link>
       </div>
     </article>

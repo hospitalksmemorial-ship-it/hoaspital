@@ -2,84 +2,109 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, MapPin, Menu, Phone, X } from "lucide-react";
+import { CalendarCheck, Clock3, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 
 const links = [
   ["Home", "/"],
-  ["About", "/about"],
-  ["Services", "/services"],
-  ["AYUSH", "/ayush"],
+  ["About Hospital", "/about"],
+  ["Departments & Services", "/services"],
+  ["AYUSH Wing", "/ayush"],
   ["Patient Corner", "/patients"],
   ["Gallery", "/gallery"],
-  ["Contact", "/contact"],
+  ["Contact & OPD", "/contact"],
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <>
-      <div className="notice-bar">
-        <div className="container notice-inner">
-          <div className="notice-left">
-            <span className="notice-live">
-              <i /> Open 24×7 · All 7 Days
-            </span>
-            <span className="notice-loc">
-              <MapPin size={13} /> Pyarepur, Raebareli
+      <div className="top-utility-bar">
+        <div className="container top-utility-inner">
+          <div className="utility-left">
+            <span>
+              <MapPin size={13} /> Gram Pyarepur, Post Harchandpur, Tehsil Sadar, Raebareli (U.P.) - 229303
             </span>
           </div>
-          <a href="tel:+919971112055" className="notice-phone">
-            <Phone size={13} /> <span>24×7 Desk:</span> +91 99711 12055
-          </a>
+          <div className="utility-right">
+            <a href="mailto:ksmemorialhospitaltrust@gmail.com">
+              <Mail size={13} /> ksmemorialhospitaltrust@gmail.com
+            </a>
+            <span className="utility-sep">|</span>
+            <span>
+              <Clock3 size={13} /> Open 24×7 (All 7 Days)
+            </span>
+          </div>
         </div>
       </div>
 
-      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-        <div className="container nav-shell">
+      <header className="site-header">
+        <div className="container masthead-shell">
           <Logo />
-          <nav
-            className={open ? "nav-links is-open" : "nav-links"}
-            aria-label="Primary navigation"
-          >
-            {links.map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                className={pathname === href ? "active" : ""}
-              >
-                {label}
-              </Link>
-            ))}
-            <Link href="/contact#appointment" className="nav-cta">
+          <div className="masthead-right">
+            <a href="tel:+919971112055" className="helpline-box">
+              <span className="helpline-badge">24×7 HELPLINE</span>
+              <span className="helpline-number">
+                <Phone size={15} /> +91 99711 12055
+              </span>
+            </a>
+            <Link href="/contact#appointment" className="masthead-opd-btn">
               <CalendarCheck size={16} />
               <span>Book OPD</span>
             </Link>
-          </nav>
-          <button
-            type="button"
-            className="menu-toggle"
-            onClick={() => setOpen(!open)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+            <button
+              type="button"
+              className="menu-toggle"
+              onClick={() => setOpen(!open)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </div>
+
+        <nav
+          className={open ? "hospital-navbar is-open" : "hospital-navbar"}
+          aria-label="Primary navigation"
+        >
+          <div className="container navbar-inner">
+            <div className="nav-links">
+              {links.map(([label, href]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className={pathname === href ? "active" : ""}
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
+            <Link href="/contact#appointment" className="nav-cta">
+              <CalendarCheck size={15} />
+              <span>OPD Registration</span>
+            </Link>
+          </div>
+        </nav>
+
+        <div className="notice-ticker" role="region" aria-label="Hospital announcements">
+          <div className="container ticker-inner">
+            <span className="ticker-label">NOTICES</span>
+            <div className="ticker-track">
+              <p>
+                24×7 Hospital &amp; Helpline Support (+91 99711 12055) · AYUSH &amp; Ayurveda OPD,
+                Panchakarma, Physiotherapy &amp; Rehabilitation, Audiology &amp; Speech Therapy
+                available — Please call before visiting to confirm specialist OPD timing.
+              </p>
+            </div>
+          </div>
         </div>
       </header>
     </>
