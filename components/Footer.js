@@ -69,6 +69,17 @@ export default function Footer() {
             © {new Date().getFullYear()} {t.footer.copyright}
           </span>
           <span>{t.footer.motto}</span>
+          <span>
+            Created by{" "}
+            <a
+              href="https://codeorbit.cloud"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "#ffd166", textDecoration: "underline", fontWeight: 600 }}
+            >
+              codeorbit.cloud
+            </a>
+          </span>
         </div>
       </div>
     </footer>
