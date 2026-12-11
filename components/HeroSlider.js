@@ -5,94 +5,38 @@ import Link from "next/link";
 import {
   ArrowRight,
   CalendarCheck,
-  ChevronLeft,
-  ChevronRight,
   Clock3,
   MapPin,
   PhoneCall,
   Stethoscope,
 } from "lucide-react";
-import { useState } from "react";
 import { translations, useLanguage } from "./LanguageProvider";
 
-const slideImages = [
-  { image: "/images/hospital-hero-hd.jpg", alt: "K.S. Memorial Hospital campus in Raebareli" },
-  { image: "/images/doctor-consultation.jpg", alt: "Doctor consulting with patient in OPD" },
-  { image: "/images/ayush-clinic.jpg", alt: "AYUSH and Ayurveda wellness department" },
-  { image: "/images/physiotherapy.jpg", alt: "Physiotherapy and rehabilitation session" },
-  { image: "/images/audiology.jpg", alt: "Audiology and hearing assessment clinic" },
-];
-
 export default function HeroSlider() {
-  const [active, setActive] = useState(0);
   const { lang } = useLanguage();
   const t = translations[lang].hero;
-
-  const goTo = (index) => {
-    setActive((index + slideImages.length) % slideImages.length);
-  };
+  const mainSlide = t.slides[0];
 
   return (
     <section className="portal-hero-section" aria-label="Hospital banner and OPD info">
       <div className="container portal-hero-grid">
-        <div className="hero-slider">
-          <div
-            className="hero-track hero-track-fixed"
-            style={{ transform: `translateX(-${active * 100}%)` }}
-          >
-            {slideImages.map((media, i) => {
-              const copy = t.slides[i];
-              return (
-                <div className="hero-slide" key={media.image}>
-                  <Image
-                    src={media.image}
-                    alt={media.alt}
-                    fill
-                    priority={i === 0}
-                    quality={95}
-                    sizes="(max-width: 980px) 100vw, 66vw"
-                    style={i === 0 ? { objectPosition: "center top" } : undefined}
-                  />
-                  <div className="hero-clear-shade" />
-                  <div className="hero-slide-caption">
-                    <span className="hero-slide-badge">{copy.badge}</span>
-                    <h1>{copy.title}</h1>
-                    <p>{copy.subtitle}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            className="slider-arrow prev"
-            aria-label="Previous banner"
-            onClick={() => goTo(active - 1)}
-          >
-            <ChevronLeft size={20} />
-          </button>
-          <button
-            type="button"
-            className="slider-arrow next"
-            aria-label="Next banner"
-            onClick={() => goTo(active + 1)}
-          >
-            <ChevronRight size={20} />
-          </button>
-
-          <div className="slider-dots" role="tablist" aria-label="Banner slides">
-            {slideImages.map((s, i) => (
-              <button
-                key={s.image}
-                type="button"
-                role="tab"
-                aria-selected={active === i}
-                aria-label={`Banner ${i + 1}: ${t.slides[i].title}`}
-                className={active === i ? "is-active" : ""}
-                onClick={() => goTo(i)}
-              />
-            ))}
+        <div className="hero-slider hero-static-banner">
+          <div className="hero-slide">
+            <Image
+              src="/images/hospital-hero-hd.jpg"
+              alt="K.S. Memorial Hospital campus in Raebareli"
+              fill
+              priority
+              quality={95}
+              sizes="(max-width: 980px) 100vw, 66vw"
+              style={{ objectPosition: "center top" }}
+            />
+            <div className="hero-clear-shade" />
+            <div className="hero-slide-caption">
+              <span className="hero-slide-badge">{mainSlide.badge}</span>
+              <h1>{mainSlide.title}</h1>
+              <p>{mainSlide.subtitle}</p>
+            </div>
           </div>
         </div>
 
