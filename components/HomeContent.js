@@ -23,8 +23,8 @@ import { translations, useLanguage } from "@/components/LanguageProvider";
 
 const serviceMedia = [
   { image: "/images/ayush-clinic.jpg", icon: Leaf, href: "/ayush" },
-  { image: "/images/physiotherapy.jpg", icon: Activity, href: "/services" },
-  { image: "/images/audiology.jpg", icon: Ear, href: "/services" },
+  { image: "/images/physiotherapy.jpg", icon: Activity, href: "/services/physiotherapy" },
+  { image: "/images/audiology.jpg", icon: Ear, href: "/services/audiology" },
 ];
 
 const quickIcons = [CalendarCheck, Leaf, Heart, PhoneCall];
