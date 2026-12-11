@@ -96,6 +96,23 @@ const content = {
   },
 };
 
+const treatmentLinks = [
+  "/services/ayurvedic-consultation",
+  "/services/panchakarma-therapy",
+  "/services/abhyanga-massage",
+  "/services/shirodhara-therapy",
+  "/services/shirodhara-therapy",
+  "/services/herbal-medicine",
+  "/services/joint-pain-arthritis",
+  "/services/digestive-health",
+  "/services/digestive-health",
+  "/services/stress-sleep-management",
+  "/services/skin-hair-care",
+  "/services/immunity-wellness",
+  "/services/lifestyle-dietary-consultation",
+  "/services/preventive-healthcare",
+];
+
 export default function AyushContent() {
   const { lang } = useLanguage();
   const t = content[lang] || content.en;
@@ -154,11 +171,15 @@ export default function AyushContent() {
             <h2>{t.listTitle}</h2>
             <p>{t.listDesc}</p>
             <div className="treatment-list">
-              {t.treatments.map((x) => (
-                <span key={x}>
+              {t.treatments.map((x, idx) => (
+                <Link
+                  key={x}
+                  href={treatmentLinks[idx] || "/services/ayurvedic-consultation"}
+                  className="treatment-link-item"
+                >
                   <Check size={16} />
-                  {x}
-                </span>
+                  <span>{x}</span>
+                </Link>
               ))}
             </div>
             <div className="service-detail-call">

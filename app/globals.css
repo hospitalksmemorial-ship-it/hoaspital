@@ -1479,12 +1479,18 @@ textarea:focus-visible,
   margin-top: 22px;
 }
 
-.treatment-list span {
+.treatment-list span,
+.treatment-link-item {
   display: flex;
   gap: 8px;
   align-items: flex-start;
   color: #dfeee6;
   font-size: 0.88rem;
+}
+
+.treatment-link-item:hover {
+  color: #ffd166;
+  text-decoration: underline;
 }
 
 .treatment-list svg {
@@ -1553,6 +1559,87 @@ textarea:focus-visible,
 
 .service-detail-call {
   margin-top: 24px;
+}
+
+/* 12 Clickable AYUSH & Wellness Offered Services */
+.offered-services-section {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+}
+
+.offered-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.offered-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(10, 53, 96, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.offered-card:hover {
+  border-color: var(--hospital-blue);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.offered-img {
+  position: relative;
+  height: 170px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.offered-img img {
+  object-fit: cover;
+}
+
+.offered-num {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--hospital-blue);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.offered-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 18px;
+}
+
+.offered-body h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  color: var(--navy);
+}
+
+.offered-body p {
+  margin: 0 0 14px;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+.offered-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--hospital-blue);
+  font-size: 0.84rem;
+  font-weight: 700;
 }
 
 /* Service Detail Simple Sections */
@@ -2579,6 +2666,7 @@ textarea:focus-visible,
 
   .portal-quick-grid,
   .service-grid,
+  .offered-grid,
   .value-grid,
   .patient-steps,
   .steps.steps-four,
@@ -2695,6 +2783,7 @@ textarea:focus-visible,
 
   .portal-quick-grid,
   .service-grid,
+  .offered-grid,
   .detail-when-grid,
   .detail-tips-list,
   .steps.steps-four,
