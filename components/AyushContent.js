@@ -1,0 +1,210 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { CalendarCheck, Check, Flower2, HelpCircle, Leaf, PhoneCall, Salad, Sparkles, SunMedium } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import CTA from "@/components/CTA";
+import { useLanguage } from "@/components/LanguageProvider";
+
+const content = {
+  en: {
+    eyebrow: "AYUSH healthcare",
+    heroTitle: "Traditional AYUSH healthcare & natural wellness.",
+    heroText:
+      "Simple, trustworthy Ayurveda, Panchakarma and lifestyle care for families in Raebareli.",
+    chipTitle: "Natural wellness",
+    chipSub: "With qualified guidance",
+    tag: "Understanding AYUSH",
+    heading: "A broader, natural view of health and prevention.",
+    lead: "AYUSH stands for Ayurveda, Yoga & Naturopathy, Unani, Siddha, Sowa-Rigpa and Homoeopathy — India's traditional systems of natural healing.",
+    body: "At K.S. Memorial Hospital, our goal is to make authentic AYUSH care easy to understand and accessible for village and town families. Every medicine or therapy is advised only after proper OPD evaluation.",
+    icons: ["Holistic approach", "Preventive focus", "Simple diet & balance"],
+    bookBtn: "Book AYUSH OPD",
+    listTag: "Ayurveda & Panchakarma",
+    listTitle: "Available treatments and wellness support.",
+    listDesc: "Please call +91 99711 12055 before visiting to confirm practitioner availability.",
+    treatments: [
+      "Ayurvedic OPD consultation & pulse check",
+      "Panchakarma detox & rejuvenation therapy",
+      "Abhyanga (full-body Ayurvedic oil massage)",
+      "Shirodhara (warm oil stream for stress & sleep)",
+      "Swedana (herbal steam for joint stiffness)",
+      "Herbal medicine, churna, vati & kadha",
+      "Joint pain, knee & arthritis (gathiya) care",
+      "Gas, acidity, constipation & digestion care",
+      "Piles & chronic stomach relief guidance",
+      "Stress, headache & sleep management",
+      "Skin, allergy & hair wellness care",
+      "Seasonal cough, cold & immunity support",
+      "Daily routine & diet (Dinacharya) guidance",
+      "Preventive wellness for senior citizens",
+    ],
+    visualTitle: "Wellness, thoughtfully guided",
+    visualSub: "Individual recommendations depend on OPD consultation.",
+    faqTitle: "Common Questions About AYUSH",
+    faqs: [
+      { q: "What is Panchakarma?", a: "Panchakarma is a set of gentle Ayurvedic therapies like oil massage (Abhyanga), steam (Swedana) and Shirodhara that help relieve stiffness, pain and stress." },
+      { q: "Can I take Ayurvedic care alongside my BP or sugar medicine?", a: "Yes, just show your current medicine slip to our doctor so they can plan safe, compatible support." },
+      { q: "Is AYUSH useful for knee pain and backache?", a: "Yes, Ayurvedic medicines combined with oil massage/steam give good relief in joint stiffness and vata pain." },
+      { q: "Do I need to call before coming for Panchakarma?", a: "Yes, calling +91 99711 12055 ensures the therapy room and practitioner are ready for you." },
+      { q: "Are elderly people and women comfortably treated here?", a: "Yes, we ensure privacy, comfort and respectful care for every patient." },
+    ],
+  },
+  hi: {
+    eyebrow: "आयुष स्वास्थ्य सेवा",
+    heroTitle: "पारंपरिक आयुष चिकित्सा और प्राकृतिक स्वास्थ्य देखभाल।",
+    heroText:
+      "रायबरेली के परिवारों के लिए सरल और भरोसेमंद आयुर्वेद, पंचकर्म और सही जीवनशैली सलाह।",
+    chipTitle: "प्राकृतिक स्वास्थ्य",
+    chipSub: "योग्य चिकित्सकों के मार्गदर्शन में",
+    tag: "आयुष को समझें",
+    heading: "बीमारी से बचाव और जड़ से सुधार का प्राकृतिक तरीका।",
+    lead: "आयुष (AYUSH) में आयुर्वेद, योग एवं प्राकृतिक चिकित्सा, यूनानी, सिद्ध, सोवा-रिग्पा और होम्योपैथी जैसी भारत की पारंपरिक चिकित्सा पद्धतियाँ शामिल हैं।",
+    body: "के.एस. मेमोरियल हॉस्पिटल में हमारा उद्देश्य गाँव और शहर के परिवारों को आसान शब्दों में सही आयुष इलाज उपलब्ध कराना है। हर दवा और थेरेपी डॉक्टर की पूरी जाँच के बाद ही दी जाती है।",
+    icons: ["समग्र देखभाल", "रोग से बचाव पर ध्यान", "आसान आहार व दिनचर्या"],
+    bookBtn: "आयुष OPD बुक करें",
+    listTag: "आयुर्वेद एवं पंचकर्म",
+    listTitle: "उपलब्ध उपचार और स्वास्थ्य सेवाएँ।",
+    listDesc: "चिकित्सक की उपलब्धता जानने के लिए आने से पहले +91 99711 12055 पर कॉल जरूर करें।",
+    treatments: [
+      "आयुर्वेदिक OPD परामर्श और नाड़ी जाँच",
+      "पंचकर्म शोधन एवं शरीर को ताकत देने की थेरेपी",
+      "अभ्यंग (जोड़ों व शरीर की औषधीय तेल मालिश)",
+      "शिरोधारा (तनाव, सिरदर्द और अच्छी नींद के लिए)",
+      "स्वेदन (जोड़ों की जकड़न खोलने के लिए भाप)",
+      "हर्बल दवाइयाँ, चूर्ण, वटी और काढ़ा",
+      "घुटने का दर्द, कमर दर्द और गठिया (बाय) इलाज",
+      "गैस, एसिडिटी, कब्ज और पाचन सुधार",
+      "बवासीर और पुरानी पेट की तकलीफ में सलाह",
+      "तनाव, थकान और अनिद्रा प्रबंधन",
+      "त्वचा रोग, दाद-खुजली और बालों की देखभाल",
+      "मौसमी खांसी-जुकाम और रोग प्रतिरोधक क्षमता",
+      "दैनिक आहार और दिनचर्या का सरल मार्गदर्शन",
+      "बुजुर्गों की सेहत व ताकत के लिए देखभाल",
+    ],
+    visualTitle: "सही सलाह के साथ प्राकृतिक उपचार",
+    visualSub: "मरीज़ की स्थिति देखकर ही उचित थेरेपी तय की जाती है।",
+    faqTitle: "आयुष विभाग से जुड़े आम सवाल-जवाब",
+    faqs: [
+      { q: "पंचकर्म क्या होता है?", a: "पंचकर्म में तेल मालिश (अभ्यंग), हर्बल भाप (स्वेदन) और शिरोधारा जैसी आरामदायक थेरेपी होती हैं जो दर्द, जकड़न और तनाव कम करती हैं।" },
+      { q: "क्या बीपी या शुगर की दवा के साथ आयुर्वेदिक दवा ले सकते हैं?", a: "हाँ, बस अपनी पुरानी दवा का पर्चा डॉक्टर को दिखा दें ताकि वे सुरक्षित सलाह दे सकें।" },
+      { q: "क्या घुटनों और कमर के दर्द में आयुष से आराम मिलता है?", a: "जी हाँ, आयुर्वेदिक दवा और तेल मालिश/भाप से जोड़ों के दर्द और जकड़न में बहुत राहत मिलती है।" },
+      { q: "क्या पंचकर्म के लिए पहले से फोन करना जरूरी है?", a: "हाँ, +91 99711 12055 पर कॉल करने से थेरेपी का समय पहले से तय हो जाता है।" },
+      { q: "क्या महिलाओं और बुजुर्गों के लिए अलग और सुरक्षित व्यवस्था है?", a: "जी हाँ, हर मरीज़ की गोपनीयता, आराम और सम्मान का पूरा ध्यान रखा जाता है।" },
+    ],
+  },
+};
+
+export default function AyushContent() {
+  const { lang } = useLanguage();
+  const t = content[lang] || content.en;
+
+  return (
+    <>
+      <PageHero
+        eyebrow={t.eyebrow}
+        title={t.heroTitle}
+        text={t.heroText}
+        image="/images/ayush-clinic.jpg"
+      />
+
+      <section className="section">
+        <div className="container intro-grid">
+          <div className="image-stack">
+            <div className="image-main tall">
+              <Image
+                src="/images/ayurveda-consult.jpg"
+                alt="Ayurvedic consultation"
+                fill
+                sizes="(max-width: 800px) 100vw, 45vw"
+              />
+            </div>
+            <div className="experience-chip green">
+              <Leaf size={20} />
+              <span>
+                <strong>{t.chipTitle}</strong>
+                {t.chipSub}
+              </span>
+            </div>
+          </div>
+          <div className="section-copy">
+            <span className="section-tag">{t.tag}</span>
+            <h2>{t.heading}</h2>
+            <p className="lead">{t.lead}</p>
+            <p>{t.body}</p>
+            <div className="ayush-icons">
+              <span><Flower2 size={16} /> {t.icons[0]}</span>
+              <span><SunMedium size={16} /> {t.icons[1]}</span>
+              <span><Salad size={16} /> {t.icons[2]}</span>
+            </div>
+            <div className="service-detail-actions">
+              <Link className="btn btn-primary" href="/contact#appointment">
+                <CalendarCheck size={17} /> {t.bookBtn}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section treatment-section">
+        <div className="container treatment-grid">
+          <div>
+            <span className="section-tag eyebrow-light">{t.listTag}</span>
+            <h2>{t.listTitle}</h2>
+            <p>{t.listDesc}</p>
+            <div className="treatment-list">
+              {t.treatments.map((x) => (
+                <span key={x}>
+                  <Check size={16} />
+                  {x}
+                </span>
+              ))}
+            </div>
+            <div className="service-detail-call">
+              <a className="btn btn-white nowrap-num" href="tel:+919971112055">
+                <PhoneCall size={17} /> +91 99711 12055
+              </a>
+            </div>
+          </div>
+          <div className="treatment-visual">
+            <Image
+              src="/images/panchakarma.jpg"
+              alt="Panchakarma therapy"
+              fill
+              sizes="(max-width: 800px) 100vw, 42vw"
+            />
+            <div className="visual-caption">
+              <Sparkles size={20} />
+              <span>
+                <b>{t.visualTitle}</b>
+                {t.visualSub}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section detail-faq-section">
+        <div className="container">
+          <div className="section-heading centered">
+            <span className="section-tag">{lang === "hi" ? "सवाल-जवाब" : "FAQ"}</span>
+            <h2>{t.faqTitle}</h2>
+          </div>
+          <div className="detail-faq-grid">
+            {t.faqs.map((faq) => (
+              <article className="detail-faq-card" key={faq.q}>
+                <h3>
+                  <HelpCircle size={18} /> {faq.q}
+                </h3>
+                <p>{faq.a}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CTA />
+    </>
+  );
+}

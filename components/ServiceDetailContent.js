@@ -129,7 +129,7 @@ export default function ServiceDetailContent({ service }) {
             <span className="section-tag">{t.overviewTag}</span>
             <h2>{t.howTitle}</h2>
           </div>
-          <div className="steps">
+          <div className="steps steps-four">
             {t.howItWorks.map((s) => (
               <article key={s.step}>
                 <span className="step-badge">{s.step}</span>
@@ -138,6 +138,19 @@ export default function ServiceDetailContent({ service }) {
               </article>
             ))}
           </div>
+
+          {t.homeTips && (
+            <div className="detail-tips-box">
+              <h3>{t.tipsTitle}</h3>
+              <ul className="detail-tips-list">
+                {t.homeTips.map((tip) => (
+                  <li key={tip}>
+                    <Check size={16} /> {tip}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 

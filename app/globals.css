@@ -1590,6 +1590,49 @@ textarea:focus-visible,
   background: #fff;
 }
 
+.steps.steps-four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.detail-tips-box {
+  margin-top: 32px;
+  padding: 24px 28px;
+  border: 1px solid #c6dfd0;
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius);
+  background: #f5fbf7;
+}
+
+.detail-tips-box h3 {
+  margin: 0 0 14px;
+  font-size: 1.12rem;
+  color: #165e39;
+}
+
+.detail-tips-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.detail-tips-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: #214331;
+  font-weight: 600;
+}
+
+.detail-tips-list svg {
+  color: var(--green);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
 .detail-faq-section {
   background: var(--bg-soft);
   border-top: 1px solid var(--line);
@@ -2363,6 +2406,7 @@ textarea:focus-visible,
   .service-grid,
   .value-grid,
   .patient-steps,
+  .steps.steps-four,
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2477,6 +2521,8 @@ textarea:focus-visible,
   .portal-quick-grid,
   .service-grid,
   .detail-when-grid,
+  .detail-tips-list,
+  .steps.steps-four,
   .feature-grid,
   .value-grid,
   .patient-steps,
