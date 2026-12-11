@@ -89,6 +89,7 @@ export default function HeroSlider() {
                     priority={i === 0}
                     quality={95}
                     sizes="(max-width: 980px) 100vw, 66vw"
+                    style={i === 0 ? { objectPosition: "center top" } : undefined}
                   />
                   <div className="hero-clear-shade" />
                   <div className="hero-slide-caption">
