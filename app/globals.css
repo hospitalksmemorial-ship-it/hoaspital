@@ -1555,6 +1555,81 @@ textarea:focus-visible,
   margin-top: 24px;
 }
 
+/* Service Detail Simple Sections */
+.detail-when-section {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+}
+
+.detail-when-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.detail-when-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--hospital-blue);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.detail-when-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.detail-when-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.detail-how-section {
+  background: #fff;
+}
+
+.detail-faq-section {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+}
+
+.detail-faq-grid {
+  display: grid;
+  gap: 14px;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.detail-faq-card {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.detail-faq-card h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+  color: var(--navy);
+}
+
+.detail-faq-card h3 svg {
+  color: var(--hospital-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.detail-faq-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
 .patient-steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -2401,6 +2476,7 @@ textarea:focus-visible,
 
   .portal-quick-grid,
   .service-grid,
+  .detail-when-grid,
   .feature-grid,
   .value-grid,
   .patient-steps,

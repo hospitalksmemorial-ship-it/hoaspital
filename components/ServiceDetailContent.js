@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CalendarCheck, Check, Leaf, PhoneCall, Sparkles } from "lucide-react";
+import { ArrowLeft, CalendarCheck, Check, HelpCircle, Leaf, PhoneCall, Sparkles } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import CTA from "@/components/CTA";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -66,6 +66,24 @@ export default function ServiceDetailContent({ service }) {
         </div>
       </section>
 
+      <section className="section detail-when-section">
+        <div className="container">
+          <div className="section-heading centered">
+            <span className="section-tag">{t.eyebrow}</span>
+            <h2>{t.whenTitle}</h2>
+            <p>{t.whenSub}</p>
+          </div>
+          <div className="detail-when-grid">
+            {t.whenToVisit.map((item) => (
+              <article className="detail-when-card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section treatment-section">
         <div className="container treatment-grid">
           <div>
@@ -101,6 +119,43 @@ export default function ServiceDetailContent({ service }) {
                 {t.visualSub}
               </span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section detail-how-section">
+        <div className="container">
+          <div className="section-heading centered">
+            <span className="section-tag">{t.overviewTag}</span>
+            <h2>{t.howTitle}</h2>
+          </div>
+          <div className="steps">
+            {t.howItWorks.map((s) => (
+              <article key={s.step}>
+                <span className="step-badge">{s.step}</span>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section detail-faq-section">
+        <div className="container">
+          <div className="section-heading centered">
+            <span className="section-tag">{lang === "hi" ? "सवाल-जवाब" : "FAQ"}</span>
+            <h2>{t.faqTitle}</h2>
+          </div>
+          <div className="detail-faq-grid">
+            {t.faqs.map((faq) => (
+              <article className="detail-faq-card" key={faq.q}>
+                <h3>
+                  <HelpCircle size={18} /> {faq.q}
+                </h3>
+                <p>{faq.a}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
