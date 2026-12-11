@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CalendarCheck, Check, HelpCircle, Leaf, PhoneCall, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CalendarCheck, Check, HelpCircle, Leaf, PhoneCall, Sparkles } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import CTA from "@/components/CTA";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -83,6 +83,44 @@ export default function ServiceDetailContent({ service }) {
           </div>
         </div>
       </section>
+
+      {t.subServices && t.subServices.length > 0 && (
+        <section className="section offered-services-section">
+          <div className="container">
+            <div className="section-heading split-heading">
+              <div>
+                <span className="section-tag">{t.subServicesTag}</span>
+                <h2>{t.subServicesTitle}</h2>
+              </div>
+              <p>{t.subServicesNote}</p>
+            </div>
+
+            <div className="offered-grid">
+              {t.subServices.map((item) => (
+                <Link href={item.href} key={item.href} className="offered-card">
+                  <div className="offered-img">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 760px) 100vw, 25vw"
+                    />
+                    <span className="offered-num">{item.num}</span>
+                  </div>
+                  <div className="offered-body">
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                    <span className="offered-link">
+                      {lang === "hi" ? "पूरी जानकारी देखें" : "View Details"}{" "}
+                      <ArrowUpRight size={15} />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section treatment-section">
         <div className="container treatment-grid">
