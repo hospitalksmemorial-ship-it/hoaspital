@@ -27,6 +27,7 @@ export default function Footer() {
           <Link href="/services">{t.nav.services}</Link>
           <Link href="/ayush">{t.nav.ayush}</Link>
           <Link href="/patients">{t.nav.patients}</Link>
+          <Link href="/camps">{t.nav.camps}</Link>
           <Link href="/gallery">{t.nav.gallery}</Link>
           <Link href="/donate">{t.nav.donate}</Link>
           <Link href="/contact#appointment">{t.nav.contact}</Link>

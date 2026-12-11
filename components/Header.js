@@ -19,6 +19,7 @@ export default function Header() {
     [t.nav.services, "/services"],
     [t.nav.ayush, "/ayush"],
     [t.nav.patients, "/patients"],
+    [t.nav.camps, "/camps"],
     [t.nav.gallery, "/gallery"],
     [t.nav.donate, "/donate"],
     [t.nav.contact, "/contact"],
