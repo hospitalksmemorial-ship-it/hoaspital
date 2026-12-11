@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { Clock3, ExternalLink, Facebook, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
 import { translations, useLanguage } from "./LanguageProvider";
 
@@ -44,6 +44,21 @@ export default function Footer() {
           </a>
           <a href="mailto:ksmemorialhospitaltrust@gmail.com">
             <Mail size={16} /> ksmemorialhospitaltrust@gmail.com
+          </a>
+          <a
+            href="https://www.facebook.com/profile.php?id=61596562225982"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Facebook size={16} /> {lang === "hi" ? "फेसबुक पेज" : "Facebook Page"}
+          </a>
+          <a
+            href="https://share.google/86eWov8hN5KfhXZau"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <ExternalLink size={16} />{" "}
+            {lang === "hi" ? "गूगल बिज़नेस प्रोफ़ाइल" : "Google Business Profile"}
           </a>
         </div>
       </div>
