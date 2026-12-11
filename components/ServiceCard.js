@@ -9,6 +9,7 @@ export default function ServiceCard({
   text,
   href = "/services",
   tag = "OPD & Rehab",
+  ctaLabel = "View Department",
 }) {
   return (
     <article className="service-card">
@@ -25,7 +26,7 @@ export default function ServiceCard({
         </div>
         <p>{text}</p>
         <Link href={href} className="service-link">
-          View Department <ArrowUpRight size={16} />
+          {ctaLabel} <ArrowUpRight size={16} />
         </Link>
       </div>
     </article>

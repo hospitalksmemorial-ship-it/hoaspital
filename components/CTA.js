@@ -1,24 +1,27 @@
+"use client";
+
 import Link from "next/link";
 import { CalendarCheck, PhoneCall } from "lucide-react";
+import { translations, useLanguage } from "./LanguageProvider";
 
 export default function CTA() {
+  const { lang } = useLanguage();
+  const t = translations[lang].cta;
+
   return (
     <section className="section cta-section">
       <div className="container cta-panel">
         <div>
-          <span className="section-tag cta-tag">24×7 Hospital Assistance</span>
-          <h2>Need OPD Timing or Appointment Support?</h2>
-          <p>
-            Speak with our hospital helpdesk for consultation availability, department
-            information and patient guidance.
-          </p>
+          <span className="section-tag cta-tag">{t.tag}</span>
+          <h2>{t.title}</h2>
+          <p>{t.desc}</p>
         </div>
         <div className="cta-actions">
-          <a className="btn btn-white" href="tel:+919971112055">
-            <PhoneCall size={18} /> Call +91 99711 12055
+          <a className="btn btn-white nowrap-num" href="tel:+919971112055">
+            <PhoneCall size={18} /> {t.callBtn}
           </a>
           <Link className="btn btn-outline-light" href="/contact#appointment">
-            <CalendarCheck size={18} /> Book OPD Appointment
+            <CalendarCheck size={18} /> {t.bookBtn}
           </Link>
         </div>
       </div>

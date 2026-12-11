@@ -2,12 +2,15 @@
 
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { useState } from "react";
+import { translations, useLanguage } from "./LanguageProvider";
 
 const WHATSAPP_NUMBER = "919971112055";
 
 export default function AppointmentForm() {
   const [submitted, setSubmitted] = useState(null);
   const today = new Date().toISOString().split("T")[0];
+  const { lang } = useLanguage();
+  const t = translations[lang].form;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -37,38 +40,37 @@ export default function AppointmentForm() {
     return (
       <div className="form-success">
         <CheckCircle2 className="form-success-icon" />
-        <h3>Redirecting to WhatsApp…</h3>
+        <h3>{t.redirectTitle}</h3>
         <p>
-          If WhatsApp did not open automatically, tap the green button below to send your
-          appointment details to <strong>+91 99711 12055</strong>.
+          {t.redirectDesc} <strong className="nowrap-num">+91 99711 12055</strong>.
         </p>
         <div className="form-summary">
           <div>
-            <strong>Patient:</strong> {submitted.name}
+            <strong>{t.name}:</strong> {submitted.name}
           </div>
           <div>
-            <strong>Phone:</strong> {submitted.phone}
+            <strong>{t.phone}:</strong> {submitted.phone}
           </div>
           <div>
-            <strong>Service:</strong> {submitted.service}
+            <strong>{t.service}:</strong> {submitted.service}
           </div>
           <div>
-            <strong>Date:</strong> {submitted.date}
+            <strong>{t.date}:</strong> {submitted.date}
           </div>
           <div>
-            <strong>Message:</strong> {submitted.message}
+            <strong>{t.message}:</strong> {submitted.message}
           </div>
         </div>
         <div className="form-success-actions">
           <a className="btn btn-whatsapp" href={submitted.url}>
-            <MessageCircle size={19} /> Open WhatsApp &amp; Send
+            <MessageCircle size={19} /> {t.openBtn}
           </a>
           <button
             type="button"
             className="btn btn-outline"
             onClick={() => setSubmitted(null)}
           >
-            Edit details
+            {t.editBtn}
           </button>
         </div>
       </div>
@@ -79,26 +81,26 @@ export default function AppointmentForm() {
     <form className="appointment-form" onSubmit={handleSubmit}>
       <div className="field-row">
         <label>
-          Full name
-          <input required name="name" placeholder="Patient name" autoComplete="name" />
+          {t.name}
+          <input required name="name" placeholder={t.namePlaceholder} autoComplete="name" />
         </label>
         <label>
-          Phone number
+          {t.phone}
           <input
             required
             name="phone"
             type="tel"
-            placeholder="10-digit mobile number"
+            placeholder={t.phonePlaceholder}
             autoComplete="tel"
           />
         </label>
       </div>
       <div className="field-row">
         <label>
-          Department / Service
+          {t.service}
           <select required name="service" defaultValue="">
             <option value="" disabled>
-              Select a department
+              {t.servicePlaceholder}
             </option>
             <option>AYUSH / Ayurveda</option>
             <option>Physiotherapy &amp; Rehabilitation</option>
@@ -109,25 +111,18 @@ export default function AppointmentForm() {
           </select>
         </label>
         <label>
-          Preferred date
+          {t.date}
           <input name="date" type="date" min={today} />
         </label>
       </div>
       <label>
-        Message
-        <textarea
-          name="message"
-          rows="4"
-          placeholder="Symptoms, preferred timing, or how we can help"
-        />
+        {t.message}
+        <textarea name="message" rows="4" placeholder={t.messagePlaceholder} />
       </label>
       <button className="btn btn-whatsapp" type="submit">
-        <MessageCircle size={19} /> Send Appointment on WhatsApp
+        <MessageCircle size={19} /> {t.submit}
       </button>
-      <small>
-        Tap above to send your details directly to K.S. Memorial Hospital on WhatsApp
-        (+91 99711 12055).
-      </small>
+      <small>{t.hint}</small>
     </form>
   );
 }

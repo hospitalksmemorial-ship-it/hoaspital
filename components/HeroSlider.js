@@ -13,52 +13,25 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { translations, useLanguage } from "./LanguageProvider";
 
-const slides = [
-  {
-    image: "/images/hospital-hero-hd.jpg",
-    alt: "K.S. Memorial Hospital campus in Raebareli",
-    badge: "Hospital Campus",
-    title: "K.S. Memorial Hospital, Raebareli",
-    subtitle: "24×7 Healthcare, AYUSH, Physiotherapy, Audiology & Rehabilitation Services",
-  },
-  {
-    image: "/images/doctor-consultation.jpg",
-    alt: "Doctor consulting with patient in OPD",
-    badge: "OPD Services",
-    title: "OPD & Clinical Consultation",
-    subtitle: "Patient-first medical guidance and coordinated multidisciplinary care",
-  },
-  {
-    image: "/images/ayush-clinic.jpg",
-    alt: "AYUSH and Ayurveda wellness department",
-    badge: "AYUSH Wing",
-    title: "AYUSH & Ayurveda Department",
-    subtitle: "Traditional Ayurveda, Panchakarma therapy and preventive health care",
-  },
-  {
-    image: "/images/physiotherapy.jpg",
-    alt: "Physiotherapy and rehabilitation session",
-    badge: "Rehabilitation",
-    title: "Physiotherapy & Rehabilitation Unit",
-    subtitle: "Pain management, mobility recovery and post-surgical physiotherapy",
-  },
-  {
-    image: "/images/audiology.jpg",
-    alt: "Audiology and hearing assessment clinic",
-    badge: "Speech & Hearing",
-    title: "Audiology & Speech Therapy",
-    subtitle: "Hearing assessment, pure tone audiometry and speech-language support",
-  },
+const slideImages = [
+  { image: "/images/hospital-hero-hd.jpg", alt: "K.S. Memorial Hospital campus in Raebareli" },
+  { image: "/images/doctor-consultation.jpg", alt: "Doctor consulting with patient in OPD" },
+  { image: "/images/ayush-clinic.jpg", alt: "AYUSH and Ayurveda wellness department" },
+  { image: "/images/physiotherapy.jpg", alt: "Physiotherapy and rehabilitation session" },
+  { image: "/images/audiology.jpg", alt: "Audiology and hearing assessment clinic" },
 ];
 
 export default function HeroSlider() {
   const trackRef = useRef(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const { lang } = useLanguage();
+  const t = translations[lang].hero;
 
   const goTo = (index) => {
-    const next = (index + slides.length) % slides.length;
+    const next = (index + slideImages.length) % slideImages.length;
     setActive(next);
     if (trackRef.current) {
       trackRef.current.scrollTo({
@@ -72,7 +45,7 @@ export default function HeroSlider() {
     if (paused) return;
     const id = setInterval(() => {
       setActive((prev) => {
-        const next = (prev + 1) % slides.length;
+        const next = (prev + 1) % slideImages.length;
         if (trackRef.current) {
           trackRef.current.scrollTo({
             left: next * trackRef.current.clientWidth,
@@ -89,7 +62,7 @@ export default function HeroSlider() {
     const el = trackRef.current;
     if (!el || !el.clientWidth) return;
     const idx = Math.round(el.scrollLeft / el.clientWidth);
-    if (idx !== active && idx >= 0 && idx < slides.length) {
+    if (idx !== active && idx >= 0 && idx < slideImages.length) {
       setActive(idx);
     }
   };
@@ -105,24 +78,27 @@ export default function HeroSlider() {
           onTouchEnd={() => setPaused(false)}
         >
           <div className="hero-track" ref={trackRef} onScroll={handleScroll}>
-            {slides.map((slide, i) => (
-              <div className="hero-slide" key={slide.image}>
-                <Image
-                  src={slide.image}
-                  alt={slide.alt}
-                  fill
-                  priority={i === 0}
-                  quality={95}
-                  sizes="(max-width: 980px) 100vw, 66vw"
-                />
-                <div className="hero-clear-shade" />
-                <div className="hero-slide-caption">
-                  <span className="hero-slide-badge">{slide.badge}</span>
-                  <h1>{slide.title}</h1>
-                  <p>{slide.subtitle}</p>
+            {slideImages.map((media, i) => {
+              const copy = t.slides[i];
+              return (
+                <div className="hero-slide" key={media.image}>
+                  <Image
+                    src={media.image}
+                    alt={media.alt}
+                    fill
+                    priority={i === 0}
+                    quality={95}
+                    sizes="(max-width: 980px) 100vw, 66vw"
+                  />
+                  <div className="hero-clear-shade" />
+                  <div className="hero-slide-caption">
+                    <span className="hero-slide-badge">{copy.badge}</span>
+                    <h1>{copy.title}</h1>
+                    <p>{copy.subtitle}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <button
@@ -143,13 +119,13 @@ export default function HeroSlider() {
           </button>
 
           <div className="slider-dots" role="tablist" aria-label="Banner slides">
-            {slides.map((s, i) => (
+            {slideImages.map((s, i) => (
               <button
                 key={s.image}
                 type="button"
                 role="tab"
                 aria-selected={active === i}
-                aria-label={`Banner ${i + 1}: ${s.title}`}
+                aria-label={`Banner ${i + 1}: ${t.slides[i].title}`}
                 className={active === i ? "is-active" : ""}
                 onClick={() => goTo(i)}
               />
@@ -160,20 +136,20 @@ export default function HeroSlider() {
         <aside className="opd-sidebar-box" aria-label="OPD and helpline desk">
           <div className="opd-sidebar-head">
             <Stethoscope size={18} />
-            <h2>OPD &amp; Hospital Desk</h2>
+            <h2>{t.deskTitle}</h2>
           </div>
           <div className="opd-sidebar-body">
             <div className="opd-info-row">
               <Clock3 size={17} />
               <div>
-                <small>Hospital Hours</small>
-                <strong>Open 24 Hours · All 7 Days</strong>
+                <small>{t.hoursLabel}</small>
+                <strong>{t.hoursValue}</strong>
               </div>
             </div>
             <div className="opd-info-row">
               <PhoneCall size={17} />
               <div>
-                <small>24×7 Helpline &amp; Enquiry</small>
+                <small>{t.helplineLabel}</small>
                 <a href="tel:+919971112055" className="nowrap-num">
                   <strong>+91 99711 12055</strong>
                 </a>
@@ -182,22 +158,19 @@ export default function HeroSlider() {
             <div className="opd-info-row">
               <MapPin size={17} />
               <div>
-                <small>Hospital Address</small>
-                <strong>Gram Pyarepur, Post Harchandpur, Raebareli (UP)</strong>
+                <small>{t.addressLabel}</small>
+                <strong>{t.addressValue}</strong>
               </div>
             </div>
 
-            <div className="opd-sidebar-note">
-              Please call the hospital desk before arriving to confirm specialist OPD
-              availability.
-            </div>
+            <div className="opd-sidebar-note">{t.deskNote}</div>
 
             <div className="opd-sidebar-actions">
               <Link className="btn btn-primary" href="/contact#appointment">
-                <CalendarCheck size={17} /> Book OPD Appointment
+                <CalendarCheck size={17} /> {t.bookBtn}
               </Link>
               <Link className="btn btn-outline" href="/services">
-                View All Departments <ArrowRight size={16} />
+                {t.deptsBtn} <ArrowRight size={16} />
               </Link>
             </div>
           </div>

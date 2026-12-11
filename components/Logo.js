@@ -1,6 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { translations, useLanguage } from "./LanguageProvider";
 
 export default function Logo({ light = false }) {
+  const { lang } = useLanguage();
+  const t = translations[lang];
+
   return (
     <Link
       className={`brand ${light ? "brand-light" : ""}`}
@@ -14,8 +20,8 @@ export default function Logo({ light = false }) {
         </svg>
       </span>
       <span className="brand-copy">
-        <strong>K.S. Memorial Hospital</strong>
-        <small>Health &amp; Rehab Science (AYUSH) · Raebareli</small>
+        <strong>{t.brandName}</strong>
+        <small>{t.brandSub}</small>
       </span>
     </Link>
   );
