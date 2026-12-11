@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Eye, Heart, HelpCircle, ShieldCheck, Sparkles, Target, TrendingUp } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import CertificatesSection from "@/components/CertificatesSection";
 import CTA from "@/components/CTA";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -169,6 +170,8 @@ export default function AboutContent() {
           </div>
         </div>
       </section>
+
+      <CertificatesSection />
 
       <CTA />
     </>

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
 import ServiceCard from "@/components/ServiceCard";
+import CertificatesSection from "@/components/CertificatesSection";
 import CTA from "@/components/CTA";
 import { translations, useLanguage } from "@/components/LanguageProvider";
 
@@ -256,6 +257,8 @@ export default function HomeContent() {
           </div>
         </div>
       </section>
+
+      <CertificatesSection />
 
       <CTA />
     </>
