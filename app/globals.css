@@ -577,6 +577,12 @@ textarea:focus-visible,
   scrollbar-width: none;
 }
 
+.hero-track.hero-track-fixed {
+  overflow: visible;
+  scroll-snap-type: none;
+  transition: transform 0.35s ease;
+}
+
 .hero-track::-webkit-scrollbar {
   display: none;
 }

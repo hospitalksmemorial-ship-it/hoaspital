@@ -12,7 +12,7 @@ import {
   PhoneCall,
   Stethoscope,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { translations, useLanguage } from "./LanguageProvider";
 
 const slideImages = [
@@ -24,60 +24,22 @@ const slideImages = [
 ];
 
 export default function HeroSlider() {
-  const trackRef = useRef(null);
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const { lang } = useLanguage();
   const t = translations[lang].hero;
 
   const goTo = (index) => {
-    const next = (index + slideImages.length) % slideImages.length;
-    setActive(next);
-    if (trackRef.current) {
-      trackRef.current.scrollTo({
-        left: next * trackRef.current.clientWidth,
-        behavior: "smooth",
-      });
-    }
-  };
-
-  useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => {
-      setActive((prev) => {
-        const next = (prev + 1) % slideImages.length;
-        if (trackRef.current) {
-          trackRef.current.scrollTo({
-            left: next * trackRef.current.clientWidth,
-            behavior: "smooth",
-          });
-        }
-        return next;
-      });
-    }, 5200);
-    return () => clearInterval(id);
-  }, [paused]);
-
-  const handleScroll = () => {
-    const el = trackRef.current;
-    if (!el || !el.clientWidth) return;
-    const idx = Math.round(el.scrollLeft / el.clientWidth);
-    if (idx !== active && idx >= 0 && idx < slideImages.length) {
-      setActive(idx);
-    }
+    setActive((index + slideImages.length) % slideImages.length);
   };
 
   return (
     <section className="portal-hero-section" aria-label="Hospital banner and OPD info">
       <div className="container portal-hero-grid">
-        <div
-          className="hero-slider"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onTouchStart={() => setPaused(true)}
-          onTouchEnd={() => setPaused(false)}
-        >
-          <div className="hero-track" ref={trackRef} onScroll={handleScroll}>
+        <div className="hero-slider">
+          <div
+            className="hero-track hero-track-fixed"
+            style={{ transform: `translateX(-${active * 100}%)` }}
+          >
             {slideImages.map((media, i) => {
               const copy = t.slides[i];
               return (
