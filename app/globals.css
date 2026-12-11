@@ -896,6 +896,17 @@ textarea:focus-visible,
   background: rgba(10, 53, 96, 0.9);
 }
 
+.experience-chip span {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.experience-chip strong {
+  font-size: 0.92rem;
+}
+
 .experience-chip.green {
   background: rgba(23, 97, 59, 0.92);
 }

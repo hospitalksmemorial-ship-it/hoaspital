@@ -48,7 +48,7 @@ const content = {
         num: "03",
         title: "Abhyanga (Ayurvedic Oil Massage)",
         desc: "Warm medicated oil massage to soothe joint pain and tired muscles.",
-        image: "/images/ayush-clinic.jpg",
+        image: "/images/abhyanga-massage.jpg",
         href: "/services/abhyanga-massage",
       },
       {
@@ -83,7 +83,7 @@ const content = {
         num: "08",
         title: "Joint Pain & Arthritis Management",
         desc: "Ayurvedic oil massage, herbal steam and joint care for knees, back and arthritis.",
-        image: "/images/ayush-clinic.jpg",
+        image: "/images/joint-pain-ayush.jpg",
         href: "/services/joint-pain-arthritis",
       },
       {
@@ -104,7 +104,7 @@ const content = {
         num: "11",
         title: "Skin & Hair Care",
         desc: "Ayurvedic blood & digestion-based care for itching, rashes and hair fall.",
-        image: "/images/herbal-medicine.jpg",
+        image: "/images/skin-hair-care.jpg",
         href: "/services/skin-hair-care",
       },
       {
@@ -182,7 +182,7 @@ const content = {
         num: "03",
         title: "अभ्यंग (आयुर्वेदिक तेल मालिश)",
         desc: "जोड़ों और मांसपेशियों के दर्द के लिए गुनगुने औषधीय तेल की मालिश।",
-        image: "/images/ayush-clinic.jpg",
+        image: "/images/abhyanga-massage.jpg",
         href: "/services/abhyanga-massage",
       },
       {
@@ -217,7 +217,7 @@ const content = {
         num: "08",
         title: "जोड़ों का दर्द एवं गठिया प्रबंधन",
         desc: "घुटने, कमर और गठिया दर्द में आयुर्वेदिक तेल मालिश व औषधि लाभ।",
-        image: "/images/ayush-clinic.jpg",
+        image: "/images/joint-pain-ayush.jpg",
         href: "/services/joint-pain-arthritis",
       },
       {
@@ -238,7 +238,7 @@ const content = {
         num: "11",
         title: "त्वचा एवं बालों की देखभाल",
         desc: "दाद-खुजली, एलर्जी, मुहाँसे और बाल झड़ने का आयुर्वेदिक इलाज।",
-        image: "/images/herbal-medicine.jpg",
+        image: "/images/skin-hair-care.jpg",
         href: "/services/skin-hair-care",
       },
       {
